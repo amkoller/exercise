@@ -101,7 +101,50 @@ The script runs `vite build` with `VITE_DATA_BACKEND=starkeep` into a staging
 `index.handler` resolves to it, and zips the result. The zip holds
 `index.mjs`, `assets/index.html` and `assets/_immutable/*`.
 
-## Run it locally in admin-web, step by step
+## Run it locally
+
+### From the terminal
+
+1. Clone `starkeep-core` beside this repo. The tests in "Platform test" and
+   "Cloud test" look for it there:
+
+   ```bash
+   mkdir ~/starkeep && cd ~/starkeep
+   git clone https://github.com/starkeep-org/starkeep-core
+   git clone https://github.com/myleshenderson/exercise
+   ```
+
+2. Set Starkeep up. Setup installs `starkeep-core`, starts the data server and
+   Drive, and offers to link the `starkeep` command. Answer yes, so `starkeep`
+   works from any folder. Starkeep needs Node 24 and `pnpm`.
+
+   ```bash
+   cd ~/starkeep/starkeep-core
+   pnpm starkeep setup
+   ```
+
+3. Install and start Exercise. The command shows the access Exercise asks
+   for, installs its dependencies after you approve, writes the app
+   credential and starts the app:
+
+   ```bash
+   starkeep install ~/starkeep/exercise --local --start
+   ```
+
+4. Run `starkeep status` to find Exercise's address, and open it. Locally,
+   the MCP endpoint needs no token, so check MCP with:
+
+   ```bash
+   curl -s -X POST http://127.0.0.1:<port>/mcp \
+     -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+     -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+   # → a JSON-RPC result whose "tools" array lists the 32 tools
+   ```
+
+Later, `starkeep update --all` pulls `starkeep-core` and this repo and applies
+both.
+
+### Or use the admin web GUI
 
 1. Clone `starkeep-core` and `starkeep-apps` as siblings, and put this repo
    anywhere you like (a sibling folder works well):
